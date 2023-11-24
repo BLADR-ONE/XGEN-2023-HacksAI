@@ -2,6 +2,7 @@ import {Navigate, useSearchParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import axios from "axios";
 import { Document, Page } from 'react-pdf'
+import {Button} from "@/components/ui/button.tsx";
 
 const Book = () => {
 
@@ -29,7 +30,7 @@ const Book = () => {
 
         if(window === undefined) return;
         if(document === undefined) return;
-        if(book.length === 0) return;
+        // if(book.length === 0) return;
         var pages = document.getElementsByClassName('page');
         for(var i = 0; i < pages.length; i++)
         {
@@ -83,32 +84,40 @@ const Book = () => {
     }
 
     return (
-        <div className="book flex items-center justify-center w-full">
-            <nav>
-                <button onClick={goToPrevPage}>Prev</button>
-                <button onClick={goToNextPage}>Next</button>
-                <p>
-                    Page {pageNumber} of {numPages}
-                </p>
-            </nav>
-
-            <Document
-                file="/public/assets/book.pdf"
-                onLoadSuccess={onDocumentLoadSuccess}
-            >
-                <Page pageNumber={pageNumber} />
-            </Document>
-            <div className="book">
-                <div id="pages" className="pages">
-                    <div className="page"><p>Open Me</p></div>
-                    {book && book.map((page) => {
-                       return <div className="page">{page.content}</div>
-                    })}
-                    <div className="page"></div>
-                    <div className="page"></div>
+            <div class className="w-full h-full flex items-center justify-center align-baseline overflow-hidden bg-dark-3">
+                <div className="h-full w-full"><div className="h-[50%] w-full"></div>
+                    <div className="h-[50%] w-full p-10">
+                        <div className="h-full w-full overflow-y-scroll border-2 border-gray-300 rounded-xl bg-dark-4 p-7  ">
+                            <p className="text-white text-[17px]">Lorem ipsum dolor sit amet.</p>
+                        </div>
+                    </div>
                 </div>
+                <div className="book w-[60%] flex items-center justify-center bottom-0">
+                    <div className="book mt-12">
+                        <div id="pages" className="pages">
+                            <div className="page"><p>Open Me</p></div>
+                            {/*{book && book.map((page) => {*/}
+                            {/*   return <div className="page">{page.content}</div>*/}
+                            {/*})}*/}
+                            <div className="page"></div>
+                            <div className="page"></div>
+                            <div className="page"></div>
+                            <div className="page"></div>
+                            <div className="page"></div>
+                            <div className="page"></div>
+                        </div>
+                    </div>
+                </div>
+                <div className="h-full w-full">
+                    <div className="h-[50%] w-full p-10">
+                        <div className="h-full w-full overflow-y-scroll border-2 border-gray-300 rounded-xl bg-dark-4 p-7  ">
+                            <p className="text-white text-[17px]">Lorem ipsum dolor sit amet.</p>
+                        </div>
+                    </div>
+                    <div className="h-[50%] w-full"></div></div>
+                <Button className=" absolute top-20 align-top text-black"></Button>
             </div>
-        </div>
+
     )
 }
 export default Book
